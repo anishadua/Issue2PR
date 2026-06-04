@@ -1,0 +1,20 @@
+diff --git a/completions.go b/completions.go
+index 89d2eeb..e35ed64 100644
+--- a/completions.go
++++ b/completions.go
+@@ -366,7 +366,14 @@ func (c *Command) getCompletions(args []string) (*Command, []Completion, ShellCo
+ 	// if -- was already set or interspersed is false and there is already one arg then
+ 	// the extra added -- is counted as arg.
+ 	flagCompletion := true
+-	_ = finalCmd.ParseFlags(append(finalArgs, "--"))
++	// Parse flags with a temporary slice that includes the terminating "--".
++	// Using append directly on finalArgs would modify the underlying slice,
++	// which could leak the injected "--" into the original arguments (e.g.,
++	// os.Args). To avoid sideâ€‘effects we create a copy before appending.
++	tmpArgs := make([]string, len(finalArgs), len(finalArgs)+1)
++	copy(tmpArgs, finalArgs)
++	tmpArgs = append(tmpArgs, "--")
++	_ = finalCmd.ParseFlags(tmpArgs)
+ 	newArgCount := finalCmd.Flags().NArg()
+ 
+ 	// Parse the flags early so we can check if required flags are set

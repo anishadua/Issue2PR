@@ -1,0 +1,10 @@
+{
+  "number": 1816,
+  "title": "Completion detects non-flag argument as flag",
+  "body": "We have encountered some odd behavior in the auto completion.\r\nIt appears that arguments with a dash as the second character are detected as flags by mistake.\r\n\r\nThe full reproducer with various test cases can be found here:\r\nhttps://go.dev/play/p/UxqRkMcEX2a\r\n\r\nThe minimal reproducer is the following:\r\n\r\n```go\r\npackage main\r\n\r\nimport \"github.com/spf13/cobra\"\r\n\r\nfunc main() {\r\n\troot := &cobra.Command{\r\n\t\tUse: \"root\",\r\n\t}\r\n\troot.SetArgs([]string{\"__complete\", \"1-ff00:0:1\", \"\"})\r\n\troot.Execute()\r\n}\r\n```\r\n\r\nwhich results in the following output:\r\n\r\n```\r\n[Debug] [Error] Subcommand 'root' does not support flag '1'\r\n:0\r\nCompletion ended with directive: ShellCompDirectiveDefault\r\n```\r\n\r\nI tracked down the issue and appears that we enter this branch by mistake:\r\nhttps://github.com/spf13/cobra/blob/fce8d8aeb08dc6afe413cc0af67a7fbb3cffec4c/completions.go#L577-L595\r\n\r\nIn particular, it appears that the is `isFlagArg` classifies the argument as a flag byistake:\r\n\r\nhttps://github.com/spf13/cobra/blob/fce8d8aeb08dc6afe413cc0af67a7fbb3cffec4c/command.go#L629-L632\r\n\r\n\r\n\r\n\r\n\r\n\r\n\r\n",
+  "labels": [
+    "lifecycle/frozen"
+  ],
+  "url": "https://github.com/spf13/cobra/issues/1816",
+  "state": "closed"
+}

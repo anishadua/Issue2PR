@@ -1,0 +1,18 @@
+{
+  "issue": 2257,
+  "repo": "cobra",
+  "duration_sec": 8.8,
+  "tool_calls": 4,
+  "files_read": 1,
+  "files_edited": 1,
+  "changed_files": [
+    "completions.go"
+  ],
+  "iterations": 6,
+  "llm_provider": "mock",
+  "model": "mock-replay",
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "validation_passed": true,
+  "dry_run": false
+}

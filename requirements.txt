@@ -1,0 +1,7 @@
+# Issue2PR runtime dependencies (intentionally minimal)
+# The OpenAI-compatible client speaks plain HTTP, so we only need a request library.
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# Dev / test only
+pytest>=8.0.0

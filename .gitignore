@@ -1,0 +1,16 @@
+# Secrets — never commit real keys
+.env
+
+# Runtime workspace: cached clones + per-run artifacts
+issue2pr/workspace/
+workspace/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/

@@ -1,0 +1,22 @@
+[project]
+name = "issue2pr"
+version = "0.1.0"
+description = "Agentic AI contributor that turns a GitHub issue from an approved Go project into a code change + PR summary."
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+issue2pr = "issue2pr.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["issue2pr*"]

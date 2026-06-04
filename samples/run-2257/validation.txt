@@ -1,0 +1,15 @@
+$ go build ./...
+[PASS]
+
+
+$ go vet ./...
+[PASS]
+
+
+$ go test ./...
+[PASS]
+ok  	github.com/spf13/cobra	(cached)
+ok  	github.com/spf13/cobra/doc	(cached)
+
+$ gofmt -l <changed>
+clean

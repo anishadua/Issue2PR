@@ -1,0 +1,18 @@
+{
+  "issue": 2257,
+  "repo": "cobra",
+  "duration_sec": 164.5,
+  "tool_calls": 21,
+  "files_read": 1,
+  "files_edited": 1,
+  "changed_files": [
+    "completions.go"
+  ],
+  "iterations": 22,
+  "llm_provider": "openrouter",
+  "model": "openai/gpt-oss-120b:free",
+  "tokens_in": 69665,
+  "tokens_out": 2761,
+  "validation_passed": true,
+  "dry_run": false
+}
